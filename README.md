@@ -4,7 +4,7 @@ This source package includes the Vue frontend, Flask backend, Pi agent service, 
 
 ## Requirements
 
-- Windows with PowerShell 7 for the desktop launcher.
+- Windows with PowerShell 7 for the desktop launcher or Macos without launcher.
 - Python 3.12–3.14 and uv.
 - Node.js 22.19 or later, with npm.
 
