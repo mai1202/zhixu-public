@@ -4,7 +4,7 @@ This source package includes the Vue frontend, Flask backend, Pi agent service, 
 
 ## Requirements
 
-- Windows with PowerShell 7 for the desktop launcher.
+- Windows with PowerShell 7 for the desktop launcher or Macos without launcher.
 - Python 3.12–3.14 and uv.
 - Node.js 22.19 or later, with npm.
 
@@ -22,6 +22,19 @@ Double-click `启动.cmd`, choose a new data directory, enable **比赛演示模
 Configure your own model endpoint and API key in the application's model settings to enable AI features. Without a model connection, the interface and manual task management remain available.
 
 The installer uses uv's copy mode to support OneDrive folders. The application stores generated local settings and user data in the data directory selected in the launcher.
+
+## macOS local demo
+
+The Windows GUI launcher (`启动.cmd`) is Windows-only. On macOS, install `uv`, Node.js 22.19+ and npm, and ensure `python3` is available. `uv` prepares the required Python 3.12–3.14 environment. Run from Terminal:
+
+```bash
+cd /path/to/zhixu-public
+bash scripts/start-macos-demo.sh
+```
+
+The script uses `uv` to prepare the locked Python 3.12–3.14 environment, installs the locked Node dependencies, builds the frontend, runs database migrations, and starts the API, Agent service and worker. It creates a synthetic demo account and opens a one-time local login URL in the browser. Press **Ctrl-C** in Terminal to stop the services. Data, logs and a mode-600 local key file are kept outside the repository at `~/Library/Application Support/ZhixuDemo` by default; preserve that directory between runs to keep the demo database and encryption keys together. To use another data directory or port, set `ZHIXU_DATA_DIR` and `ZHIXU_PORT` before running the script. Set `ZHIXU_OPEN_BROWSER=0` to print the login URL without opening a browser. The login callback and services bind to loopback only.
+
+The synthetic demo login does not require SMTP. Configure a model endpoint and API key in the app if the demonstration needs live Agent responses. This local runner does not install or configure Huawei Cloud AgentArts; AgentArts workflow/knowledge setup and cloud deployment must be completed and tested separately for the competition requirement. Windows notification collection and its WeChat integration are not part of this macOS demo path.
 
 ## Optional OCR
 
